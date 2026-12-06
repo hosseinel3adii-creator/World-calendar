@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تقویم جهانی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceff5;--sf:#fff;--tx:#141c33;--mu:#66708a;--ln:#d9dee9;--ac:#3b4cca;--acs:#e3e6fb;--ho:#c2185b;--hos:#fde4ee;--we:#b45309;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1220;--sf:#181c2f;--tx:#e8ebf7;--mu:#8e98b8;--ln:#2a3050;--ac:#8c9bff;--acs:#252c5a;--ho:#ff7eb0;--hos:#3d1830;--we:#f0a45d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1220;--sf:#181c2f;--tx:#e8ebf7;--mu:#8e98b8;--ln:#2a3050;--ac:#8c9bff;--acs:#252c5a;--ho:#ff7eb0;--hos:#3d1830;--we:#f0a45d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Vazirmatn',Tahoma,'Segoe UI',sans-serif;line-height:1.6}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;padding:20px clamp(14px,4vw,36px) 8px}
+h1{margin:0;font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.01em}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:2px}
+select,button{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:7px 10px;cursor:pointer}
+select{min-width:150px;max-width:60vw}
+button:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{display:grid;gap:16px;padding:8px clamp(14px,4vw,36px) 32px;max-width:1180px;margin:auto}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+.cal,.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.nav .t{text-align:center}
+.nav b{display:block;font-size:22px;font-weight:800}
+.nav small{color:var(--mu)}
+.nav button{width:40px;height:40px;padding:0;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.wd{text-align:center;font-size:12px;color:var(--mu);padding:4px 0}
+.wd.we{color:var(--we)}
+.c{position:relative;min-height:64px;padding:6px 6px 4px;border-radius:10px;border:1px solid transparent;background:transparent;text-align:start;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.c:hover{background:var(--acs)}
+.c .n{font-size:18px;font-weight:600}
+.c .g{position:absolute;top:6px;left:7px;font-size:10px;color:var(--mu)}
+.c .e{font-size:10px;line-height:1.3;color:var(--ho);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.c.we .n{color:var(--we)}
+.c.ho{background:var(--hos)}
+.c.ho .n{color:var(--ho)}
+.c.td{border-color:var(--ac)}
+.c.sl{background:var(--ac)}
+.c.sl .n,.c.sl .g,.c.sl .e{color:#fff}
+@media(max-width:600px){.c{min-height:52px}.c .e{display:none}.c.ho::after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;border-radius:50%;background:var(--ho)}.c.sl.ho::after{background:#fff}}
+aside{display:flex;flex-direction:column;gap:16px}
+.card h2,.card h3{margin:0 0 8px;font-size:16px;font-weight:800}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px}
+.card dt{color:var(--mu)}
+.card dd{margin:0}
+.ev{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:var(--hos);color:var(--ho);font-weight:600;font-size:14px}
+ul{list-style:none;margin:0;padding:0}
+li{padding:7px 4px;border-top:1px solid var(--ln);cursor:pointer;font-size:14px}
+li:first-child{border-top:0}
+li b{display:inline-block;min-width:92px;color:var(--mu);font-weight:600;font-size:13px}
+.note{font-size:12px;color:var(--mu);margin:0}
+.wd small{display:block;font-size:9px;color:var(--mu)}
+.c.sl{background:#3b4cca}
+.c .nb{position:absolute;bottom:5px;left:7px;font-size:10px;line-height:1.4;background:#3b4cca;color:#fff;border-radius:8px;padding:0 5px}
+.c.sl .nb{background:#fff;color:#3b4cca}
+.row{display:flex;gap:6px;margin:6px 0}
+.row>*{flex:1;min-width:0}
+input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:7px 10px;min-width:0;width:100%}
+input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.nbx{margin-top:14px;border-top:1px solid var(--ln);padding-top:10px}
+.nl li{display:flex;align-items:center;gap:8px;cursor:default}
+.nl input{width:18px;height:18px;min-width:18px;padding:0}
+.nl .tx{flex:1;overflow-wrap:anywhere}
+.nl .dn .tx{text-decoration:line-through;color:var(--mu)}
+.nl a{color:var(--ac)}
+.nl button{padding:0 8px;border:0;background:transparent;color:var(--mu)}
+.ch{font-size:11px;padding:0 8px;border-radius:8px;background:var(--acs);color:var(--ac);white-space:nowrap}
+.ch.i{background:var(--hos);color:var(--ho)}
+.ch.p{background:var(--bg);color:var(--mu)}
+.nf{display:grid;gap:6px;margin-top:10px}
+.nf button,#cb{background:#3b4cca;color:#fff;border-color:#3b4cca}
+.mo{display:flex;flex-wrap:wrap;gap:5px}
+.mo span{font-size:12px;padding:2px 8px;border-radius:8px;background:var(--bg)}
+.mo .on{background:var(--acs);color:var(--ac);font-weight:600}
+.res p{margin:5px 0;font-size:13px}
+.res b{color:var(--mu);font-weight:600;margin-inline-end:6px}
+#cr{margin-top:10px}
+#cb{width:100%}
+</style>
+</head>
+<body>
+<header>
+  <h1>تقویم جهانی</h1>
+  <div class="ctl">
+    <label>کشور<select id="co"></select></label>
+    <label>نوع تقویم<select id="ca"></select></label>
+    <button id="td">امروز</button>
+  </div>
+</header>
+<main>
+  <section class="cal">
+    <div class="nav">
+      <button id="pv" aria-label="ماه قبل">›</button>
+      <div class="t"><b id="ttl"></b><small id="sub"></small></div>
+      <button id="nx" aria-label="ماه بعد">‹</button>
+    </div>
+    <div class="grid" id="gr"></div>
+  </section>
+  <aside>
+    <div class="card" id="dt"></div>
+    <div class="card"><h3>مناسبت‌های این ماه و یادداشت‌ها</h3><ul id="ml"></ul></div>
+    <div class="card" id="tr" hidden><h3>ماه‌های تقویم ترکیه</h3><div class="mo" id="mo"></div></div>
+    <div class="card" id="cv"><h3>مبدل تاریخ</h3>
+      <label>تقویم تاریخ ورودی<select id="cs"></select></label>
+      <div class="row"><input id="cy" inputmode="numeric" placeholder="سال" aria-label="سال"><input id="cm" inputmode="numeric" placeholder="ماه" aria-label="ماه"><input id="cd" inputmode="numeric" placeholder="روز" aria-label="روز"></div>
+      <button id="cb">تبدیل</button><div id="cr" class="res"></div>
+    </div>
+    <p class="note" id="nt"></p>
+  </aside>
+</main>
+<script>
+const $=s=>document.querySelector(s),D=864e5;
+const A=(t,n)=>new Date(t.getTime()+n*D),U=(y,m,d)=>new Date(Date.UTC(y,m,d,12));
+const fa=n=>n.toLocaleString('fa-IR',{useGrouping:false});
+const CALS={gregory:'میلادی','persian':'هجری شمسی','islamic-umalqura':'هجری قمری',hebrew:'عبری',chinese:'چینی',indian:'ملی هند',buddhist:'بودایی',japanese:'ژاپنی'};
+/* مناسبت‌ها: نوع|ماه-روز|نام. G میلادی، J شمسی، H قمری، C چینی، E فاصله از عید پاک، N ماه,روز‌هفته,نوبت */
+const HK={ny:['G','1-1','سال نو میلادی'],xm:['G','12-25','کریسمس'],bx:['G','12-26','روز باکسینگ'],lab:['G','5-1','روز جهانی کارگر'],ep:['G','1-6','عید تجلی'],gf:['E','-2','جمعه نیک'],ea:['E','0','عید پاک'],em:['E','1','دوشنبه عید پاک'],asc:['E','39','عروج مسیح'],pen:['E','49','پنطیکاست'],fit:['H','10-1','عید فطر'],adh:['H','12-10','عید قربان'],ash:['H','1-10','عاشورا'],hny:['H','1-1','سال نو هجری'],mwl:['H','3-12','میلاد پیامبر'],arf:['H','12-9','روز عرفه'],isr:['H','7-27','معراج'],arb:['H','2-20','اربعین'],cny:['C','1-1','سال نو چینی'],nvr:['J','1-1','نوروز']};
+const C={
+IR:{ws:6,we:[5],cal:'persian',h:['nvr','J|1-2|نوروز','J|1-3|نوروز','J|1-4|نوروز','J|1-12|روز جمهوری اسلامی','J|1-13|سیزده‌بدر','J|3-14|رحلت امام خمینی','J|3-15|قیام ۱۵ خرداد','J|11-22|پیروزی انقلاب اسلامی','J|12-29|ملی شدن صنعت نفت','H|1-9|تاسوعا','ash','arb','H|2-28|رحلت پیامبر و شهادت امام حسن','H|3-17|میلاد پیامبر و امام صادق','H|7-13|ولادت امام علی','isr','H|8-15|نیمه شعبان','H|9-21|شهادت امام علی','fit','adh','H|12-18|عید غدیر']},
+AF:{ws:6,we:[5],cal:'persian',h:['nvr','G|8-19|روز استقلال','ash','fit','adh']},
+TR:{ws:1,we:[0,6],cal:'gregory',h:['ny','G|4-23|روز حاکمیت ملی و کودک','lab','G|5-19|یادبود آتاتورک و جوانان','G|7-15|روز دموکراسی','G|8-30|روز پیروزی','G|10-29|روز جمهوری','fit','adh']},
+US:{ws:0,we:[0,6],cal:'gregory',h:['ny','N|1,1,3|روز مارتین لوتر کینگ','N|2,1,3|روز رؤسای جمهور','N|5,1,-1|روز یادبود','G|6-19|جونتینث','G|7-4|روز استقلال','N|9,1,1|روز کارگر','N|10,1,2|روز کلمب','G|11-11|روز کهنه‌سربازان','N|11,4,4|روز شکرگزاری','xm']},
+GB:{ws:1,we:[0,6],cal:'gregory',h:['ny','gf','em','N|5,1,1|تعطیلی بانکی اوایل مه','N|5,1,-1|تعطیلی بانکی بهاره','N|8,1,-1|تعطیلی بانکی تابستان','xm','bx']},
+DE:{ws:1,we:[0,6],cal:'gregory',h:['ny','gf','em','lab','asc','pen','G|10-3|روز وحدت آلمان','xm','bx']},
+FR:{ws:1,we:[0,6],cal:'gregory',h:['ny','em','lab','G|5-8|پایان جنگ ۱۹۴۵','asc','G|7-14|روز ملی (باستیل)','G|8-15|انتقال مریم','G|11-1|همه قدیسان','G|11-11|آتش‌بس ۱۹۱۸','xm']},
+IT:{ws:1,we:[0,6],cal:'gregory',h:['ny','ep','em','G|4-25|روز آزادی','lab','G|6-2|روز جمهوری','G|8-15|میانه اوت','G|11-1|همه قدیسان','G|12-8|حبل بی‌گناه','xm','bx']},
+ES:{ws:1,we:[0,6],cal:'gregory',h:['ny','ep','gf','lab','G|8-15|انتقال مریم','G|10-12|روز ملی','G|11-1|همه قدیسان','G|12-6|روز قانون اساسی','G|12-8|حبل بی‌گناه','xm']},
+NL:{ws:1,we:[0,6],cal:'gregory',h:['ny','gf','ea','em','G|4-27|روز پادشاه','G|5-5|روز آزادی','asc','pen','xm','bx']},
+SE:{ws:1,we:[0,6],cal:'gregory',h:['ny','ep','gf','em','lab','asc','G|6-6|روز ملی','xm','bx']},
+RU:{ws:1,we:[0,6],cal:'gregory',h:['ny','G|1-7|کریسمس ارتدکس','G|2-23|روز مدافعان میهن','G|3-8|روز جهانی زن','lab','G|5-9|روز پیروزی','G|6-12|روز روسیه','G|11-4|روز وحدت ملی']},
+CA:{ws:0,we:[0,6],cal:'gregory',h:['ny','gf','G|7-1|روز کانادا','N|9,1,1|روز کارگر','N|10,1,2|روز شکرگزاری','xm','bx']},
+AU:{ws:1,we:[0,6],cal:'gregory',h:['ny','G|1-26|روز استرالیا','gf','em','G|4-25|روز آنزاک','xm','bx']},
+BR:{ws:0,we:[0,6],cal:'gregory',h:['ny','gf','G|4-21|روز تیرادنتس','lab','G|9-7|روز استقلال','G|10-12|بانوی آپارسیدا','G|11-2|روز مردگان','G|11-15|روز جمهوری','xm']},
+MX:{ws:0,we:[0,6],cal:'gregory',h:['ny','N|2,1,1|روز قانون اساسی','N|3,1,3|زادروز خوارس','lab','G|9-16|روز استقلال','N|11,1,3|روز انقلاب','xm']},
+CN:{ws:1,we:[0,6],cal:'gregory',h:['ny','cny','lab','G|10-1|روز ملی']},
+JP:{ws:0,we:[0,6],cal:'gregory',h:['ny','G|2-11|روز تأسیس ملی','G|2-23|زادروز امپراتور','G|4-29|روز شووا','G|5-3|روز قانون اساسی','G|5-5|روز کودک','G|11-3|روز فرهنگ','G|11-23|روز شکرگزاری کار']},
+KR:{ws:0,we:[0,6],cal:'gregory',h:['ny','cny','G|3-1|جنبش اول مارس','G|5-5|روز کودک','G|6-6|روز یادبود','G|8-15|روز آزادی','G|10-3|روز بنیان‌گذاری','G|10-9|روز هانگول','xm']},
+IN:{ws:0,we:[0],cal:'gregory',h:['ny','G|1-26|روز جمهوری','G|8-15|روز استقلال','G|10-2|زادروز گاندی','fit','adh','xm']},
+ID:{ws:0,we:[0,6],cal:'gregory',h:['ny','isr','fit','adh','hny','gf','lab','asc','G|8-17|روز استقلال','xm']},
+PK:{ws:1,we:[0],cal:'gregory',h:['G|2-5|روز همبستگی کشمیر','G|3-23|روز پاکستان','lab','G|8-14|روز استقلال','ash','mwl','fit','adh','xm']},
+SA:{ws:0,we:[5,6],cal:'islamic-umalqura',h:['hny','arf','fit','adh','G|9-23|روز ملی','G|2-22|روز تأسیس']},
+AE:{ws:1,we:[6,0],cal:'gregory',h:['ny','fit','arf','adh','hny','mwl','G|12-2|روز ملی']},
+EG:{ws:6,we:[5,6],cal:'gregory',h:['ny','G|1-7|کریسمس قبطی','G|1-25|انقلاب و روز پلیس','G|4-25|آزادسازی سینا','lab','G|7-23|انقلاب ژوئیه','G|10-6|روز نیروهای مسلح','fit','adh','hny','mwl']},
+IQ:{ws:6,we:[5,6],cal:'gregory',h:['ny','G|10-3|روز ملی','ash','arb','fit','adh','hny']},
+AZ:{ws:1,we:[0,6],cal:'gregory',h:['ny','G|3-20|نوروز','G|5-28|روز جمهوری','G|10-18|روز استقلال','fit','adh']}
+};
+const ARAB=new Set('KW QA OM JO LB SY YE LY SD TN MA DZ BH'.split(' '));
+const AR={ws:6,we:[5,6],cal:'islamic-umalqura',h:['ny','hny','arf','fit','adh','mwl'],g:1};
+const GL={ws:1,we:[0,6],cal:'gregory',h:['ny','G|3-8|روز جهانی زن','G|4-22|روز جهانی زمین','lab','G|10-24|روز ملل متحد','G|12-10|روز حقوق بشر'],g:1};
+const cfgOf=c=>C[c]||(ARAB.has(c)?AR:GL);
+const CODES='AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FR GA GB GD GE GH GM GN GQ GR GT GW GY HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MK ML MM MN MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PL PT PW PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TZ UA UG US UY UZ VA VC VE VN VU WS YE ZA ZM ZW'.split(' ');
+let dn;try{dn=new Intl.DisplayNames(['fa'],{type:'region'})}catch(e){dn={of:c=>c}}
+const flag=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)));
+const fm={};
+const P=(t,c)=>{const f=fm[c]||(fm[c]=new Intl.DateTimeFormat('en-u-ca-'+c+'-nu-latn',{timeZone:'UTC',year:'numeric',month:'numeric',day:'numeric'}));const o={};f.formatToParts(t).forEach(p=>o[p.type]=p.value);return{y:+(o.year||o.relatedYear),m:o.month,d:+o.day}};
+const easter=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=b>>2,e=b%4,f=((b+8)/25)|0,g=((b-f+1)/3)|0,h=(19*a+b-d-g+15)%30,i=c>>2,k=c%4,l=(32+2*e+2*i-h-k)%7,m=((a+11*h+22*l)/451)|0,s=h+l-7*m+114;return U(y,((s/31)|0)-1,s%31+1)};
+const cache={},CN={J:'persian',H:'islamic-umalqura',C:'chinese'};
+function evs(t){const k=code+t.getTime();if(cache[k])return cache[k];
+  const g=[t.getUTCMonth()+1,t.getUTCDate()],dow=t.getUTCDay(),y=t.getUTCFullYear(),dim=new Date(Date.UTC(y,g[0],0)).getUTCDate(),off=Math.round((t-easter(y))/D),pc={},out=[];
+  for(const tk of cfgOf(code).h){
+    const [ty,v,n]=tk.includes('|')?tk.split('|'):HK[tk];let ok=false;
+    if(ty==='G')ok=v===g[0]+'-'+g[1];
+    else if(ty==='E')ok=off===+v;
+    else if(ty==='N'){const[m,w,q]=v.split(',').map(Number);ok=g[0]===m&&dow===w&&(q>0?Math.ceil(g[1]/7)===q:g[1]+7>dim)}
+    else{const c=CN[ty];pc[c]=pc[c]||P(t,c);ok=v===pc[c].m+'-'+pc[c].d}
+    if(ok&&!out.includes(n))out.push(n);
+  }
+  return cache[k]=out}
+const now=new Date(),today=U(now.getFullYear(),now.getMonth(),now.getDate());
+let code='IR',cal='persian',an=today,sel=today;
+const fmt=(c,o)=>new Intl.DateTimeFormat('fa-u-ca-'+c,{timeZone:'UTC',...o});
+const wdn=i=>fmt('gregory',{weekday:'short'}).format(U(2024,0,7+i));
+const trw=i=>new Intl.DateTimeFormat('tr-TR',{timeZone:'UTC',weekday:'short'}).format(U(2024,0,7+i));
+const iso=t=>t.toISOString().slice(0,10),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store={},ref=null;try{store=JSON.parse(localStorage.getItem('wc-notes')||'{}')}catch(e){}
+const CAT={w:'کار',p:'شخصی',i:'مهم'};
+function notesHTML(){const a=store[iso(sel)]||[];
+ return '<h3>یادداشت و کارهای این روز</h3>'+(a.length?'<ul class="nl">'+a.map(n=>`<li class="${n.d?'dn':''}"><input type="checkbox" data-nd="${esc(n.id)}" ${n.d?'checked':''} aria-label="انجام شد"><span class="ch ${CAT[n.c]?n.c:'w'}">${CAT[n.c]||CAT.w}</span><span class="tx">${esc(n.t)}${/^https:\/\//.test(n.l||'')?` <a href="${esc(n.l)}" target="_blank" rel="noopener noreferrer">پیوست</a>`:''}</span><button data-nx="${esc(n.id)}" aria-label="حذف">✕</button></li>`).join('')+'</ul>':'<p class="note">هنوز یادداشتی برای این روز نیست.</p>')+'<div class="nf"><input id="ni-t" maxlength="300" placeholder="یادداشت یا کار این روز"><div class="row"><select id="ni-c"><option value="w">کار</option><option value="p">شخصی</option><option value="i">مهم</option></select><input id="ni-l" placeholder="لینک پیوست (اختیاری)"></div><button id="ni-a">افزودن</button></div>'}
+function save(){try{localStorage.setItem('wc-notes',JSON.stringify(store))}catch(e){}if(ref)ref.set({json:JSON.stringify(store)}).catch(()=>{})}
+function addNote(){const t=$('#ni-t').value.trim().slice(0,300);if(!t)return;let l=$('#ni-l').value.trim();if(l)l='https://'+l.replace(/^https?:\/\//i,'');const k=iso(sel);(store[k]=store[k]||[]).push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t,c:$('#ni-c').value,l,d:0});save();render()}
+async function initDb(){try{const cl=window.claude;if(!cl)return;const db=await cl.use('db'),us=await cl.use('user'),id=us&&await us.id();if(!db||!id)return;ref=db.doc('data/users/'+id+'/notes');const s=await ref.get(),j=s.exists&&s.data().json;if(j){store=JSON.parse(j);try{localStorage.setItem('wc-notes',j)}catch(e){}render()}else if(Object.keys(store).length)save()}catch(e){ref=null}}
+function render(){
+  const cfg=cfgOf(code),alt=cal==='gregory'?'persian':'gregory';
+  const first=A(an,-(P(an,cal).d-1)),m0=P(first,cal).m;let len=1;
+  while(len<32&&P(A(first,len),cal).m===m0)len++;
+  const last=A(first,len-1);
+  $('#ttl').textContent=fmt(cal,{month:'long',year:'numeric'}).format(first);
+  const mf=fmt(alt,{month:'long',year:'numeric'}),a=mf.format(first),b=mf.format(last);
+  $('#sub').innerHTML=CALS[alt]+': '+(a===b?a:a+' – '+b);
+  let h='';
+  for(let i=0;i<7;i++){const w=(cfg.ws+i)%7;h+=`<div class="wd ${cfg.we.includes(w)?'we':''}">${wdn(w)}${code==='TR'?`<small>${trw(w)}</small>`:''}</div>`}
+  const pad=(first.getUTCDay()-cfg.ws+7)%7;
+  for(let i=0;i<pad;i++)h+='<div></div>';
+  const list=[];
+  for(let i=0;i<len;i++){
+    const t=A(first,i),e=evs(t),w=cfg.we.includes(t.getUTCDay());
+    const nn=store[iso(t)]||[];if(e.length||nn.length)list.push([t,e,nn]);
+    h+=`<button class="c ${w?'we':''} ${e.length?'ho':''} ${+t===+today?'td':''} ${+t===+sel?'sl':''}" data-t="${+t}"><span class="n">${fa(i+1)}</span><span class="g">${fa(P(t,alt).d)}</span><span class="e">${e[0]||''}</span>${nn.length?`<span class="nb">${fa(nn.length)}</span>`:''}</button>`;
+  }
+  $('#gr').innerHTML=h;
+  $('#ml').innerHTML=list.length?list.map(([t,e,nn])=>`<li data-t="${+t}"><b>${fa(P(t,cal).d)} ${fmt('gregory',{weekday:'long'}).format(t)}</b>${e.join('، ')}${nn.map(n=>`<div class="note">📝 ${esc(n.t)}</div>`).join('')}</li>`).join(''):'<li style="cursor:default">برای این ماه مناسبتی ثبت نشده است.</li>';
+  const ev=evs(sel);
+  $('#dt').innerHTML=`<h2>${fmt(cal,{dateStyle:'full'}).format(sel)}</h2><dl>${['gregory','persian','islamic-umalqura','hebrew','chinese','indian'].filter(c=>c!==cal).map(c=>`<dt>${CALS[c]}</dt><dd>${fmt(c,{dateStyle:'long'}).format(sel)}</dd>`).join('')}${code==='TR'?`<dt>Türkçe</dt><dd><bdi>${new Intl.DateTimeFormat('tr-TR',{timeZone:'UTC',dateStyle:'full'}).format(sel)}</bdi></dd>`:''}</dl>${ev.map(x=>`<div class="ev">${x}</div>`).join('')}<div class="nbx">${notesHTML()}</div>`;
+  $('#nt').textContent=(cfg.g?'برای این کشور فقط مناسبت‌های بین‌المللی'+(cfg.cal==='gregory'?'':' و دینی')+' نمایش داده می‌شود. ':'')+'تاریخ‌های قمری ممکن است یک روز با اعلام رسمی تفاوت داشته باشند.';
+  window._f=first;window._l=len;
+  const tf=new Intl.DateTimeFormat('tr-TR',{timeZone:'UTC',month:'long',year:'numeric'}),ta=tf.format(first),tb=tf.format(last);
+  if(code==='TR')$('#sub').innerHTML+='<br>ماه ترکی: <bdi>'+(ta===tb?ta:ta+' – '+tb)+'</bdi>';
+  $('#tr').hidden=code!=='TR';
+  if(code==='TR'){const f=new Intl.DateTimeFormat('tr-TR',{timeZone:'UTC',month:'long'}),g=fmt('gregory',{month:'long'}),ms=[first.getUTCMonth(),last.getUTCMonth()];$('#mo').innerHTML=Array.from({length:12},(_,i)=>`<span class="${ms.includes(i)?'on':''}"><bdi>${f.format(U(2024,i,15))}</bdi> – ${g.format(U(2024,i,15))}</span>`).join('')}
+}
+function fill(){
+  const named=CODES.filter(c=>C[c]||ARAB.has(c)),rest=CODES.filter(c=>!named.includes(c));
+  const op=c=>`<option value="${c}">${flag(c)} ${dn.of(c)}</option>`,srt=a=>a.sort((x,y)=>dn.of(x).localeCompare(dn.of(y),'fa'));
+  $('#co').innerHTML=`<optgroup label="با مناسبت‌های ملی و دینی">${srt(named).map(op).join('')}</optgroup><optgroup label="سایر کشورها">${srt(rest).map(op).join('')}</optgroup>`;
+  $('#co').value=code;
+  $('#ca').innerHTML=Object.entries(CALS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  $('#ca').value=cal;
+}
+$('#co').onchange=e=>{code=e.target.value;cal=cfgOf(code).cal;$('#ca').value=cal;render()};
+$('#ca').onchange=e=>{cal=e.target.value;render()};
+$('#td').onclick=()=>{an=sel=today;render()};
+$('#nx').onclick=()=>{an=A(window._f,window._l);render()};
+$('#pv').onclick=()=>{an=A(window._f,-1);render()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){sel=new Date(+b.dataset.t);render()}});
+const CV=['gregory','persian','islamic-umalqura','chinese','indian','buddhist'],OUT=['gregory','persian','islamic-umalqura','hebrew','chinese','indian','buddhist'];
+const YD={'islamic-umalqura':354.37},EST={gregory:y=>y,persian:y=>y+621,'islamic-umalqura':y=>Math.round(y*.97+622),chinese:y=>y,indian:y=>y+78,buddhist:y=>y-543};
+function toG(c,y,m,d){let t=U(EST[c](y),5,15);
+ for(let i=0;i<60;i++){const k=P(t,c),km=parseInt(k.m),df=(y-k.y)||(m-km)||(d-k.d);
+  if(k.y===y&&k.m===String(m)&&k.d===d)return t;
+  let s=Math.round((y-k.y)*(YD[c]||365.25)+(m-km)*(c==='islamic-umalqura'?29.5:30.4)+(d-k.d));
+  if(!s)s=df===0?-30:(df>0?1:-1);
+  t=A(t,s)}
+ return null}
+const dig=s=>s.replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632);
+function cvFill(){const k=P(today,$('#cs').value);$('#cy').value=k.y;$('#cm').value=parseInt(k.m);$('#cd').value=k.d;$('#cr').innerHTML=''}
+function cvGo(){const c=$('#cs').value,v=['#cy','#cm','#cd'].map(s=>parseInt(dig($(s).value)));
+ const t=v.some(isNaN)?null:toG(c,...v);
+ if(!t){$('#cr').innerHTML='<div class="ev">این تاریخ در تقویم انتخاب‌شده وجود ندارد.</div>';return}
+ $('#cr').innerHTML='<p><b>میلادی (عددی)</b><bdi>'+iso(t)+'</bdi></p>'+OUT.map(k=>`<p><b>${CALS[k]}</b>${fmt(k,{dateStyle:'full'}).format(t)}</p>`).join('')+`<button data-t="${+t}" data-go="1">نمایش در تقویم</button>`}
+$('#cs').innerHTML=CV.map(k=>`<option value="${k}">${CALS[k]}</option>`).join('');$('#cs').value='persian';cvFill();
+$('#cs').onchange=cvFill;$('#cb').onclick=cvGo;
+['#cy','#cm','#cd'].forEach(s=>$(s).onkeydown=e=>{if(e.key==='Enter')cvGo()});
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('[data-go]')){an=sel;render();scrollTo({top:0,behavior:'smooth'})}
+ else if(t.id==='ni-a')addNote();
+ else if(t.dataset.nx){const k=iso(sel);store[k]=(store[k]||[]).filter(n=>n.id!==t.dataset.nx);if(!store[k].length)delete store[k];save();render()}
+ else if(t.dataset.nd){const n=(store[iso(sel)]||[]).find(n=>n.id===t.dataset.nd);if(n){n.d=n.d?0:1;save();render()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ni-t')addNote()});
+fill();render();initDb();
+</script>
+</body>
+</html>
